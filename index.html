@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusFlow — Pomodoro & Tasks</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Focus<span>Flow</span></h1>
+    <p class="tagline">Stay in flow. One session at a time.</p>
+  </header>
+
+  <main>
+    <section class="card timer-card">
+      <div class="modes">
+        <button class="mode active" data-mode="focus">Focus</button>
+        <button class="mode" data-mode="short">Short break</button>
+        <button class="mode" data-mode="long">Long break</button>
+      </div>
+      <div class="clock" id="clock">25:00</div>
+      <p class="round">Session <span id="round">1</span> of 4</p>
+      <div class="controls">
+        <button id="start" class="btn primary">Start</button>
+        <button id="reset" class="btn">Reset</button>
+        <button id="skip" class="btn">Skip</button>
+      </div>
+      <p class="hint">Shortcuts: <kbd>Space</kbd> start/pause · <kbd>R</kbd> reset · <kbd>N</kbd> new task</p>
+    </section>
+
+    <section class="card">
+      <h2>Today's tasks</h2>
+      <form id="task-form" class="task-form">
+        <input id="task-input" placeholder="What are you working on?" maxlength="120" autocomplete="off">
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+      <ul id="tasks" class="tasks"></ul>
+      <p id="empty" class="empty">No tasks yet — add one to get started.</p>
+    </section>
+
+    <section class="card stats-card">
+      <h2>Your momentum</h2>
+      <div class="stats">
+        <div><strong id="sessions-today">0</strong><span>sessions today</span></div>
+        <div><strong id="streak">0</strong><span>day streak</span></div>
+        <div><strong id="total-focus">0m</strong><span>total focus</span></div>
+        <div><strong id="completed">0</strong><span>tasks done</span></div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
